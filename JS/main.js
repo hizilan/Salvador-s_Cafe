@@ -136,7 +136,7 @@ window.addEventListener("storage", updateCartCount);
   ];
 
   function go(q) {
-    window.location.href = "products.html?q=" + encodeURIComponent(q.trim());
+    window.location.href = "shop.html?q=" + encodeURIComponent(q.trim()) + "#product-list";
   }
 
   // ---- Shop page: fill the search box from ?q= ----
@@ -275,7 +275,7 @@ function applyTheme(dark) {
 
   function open(item) {
     var name = item.textContent.trim();
-    window.location.href = "products.html?q=" + encodeURIComponent(name);
+    window.location.href = "shop.html?q=" + encodeURIComponent(name) + "#product-list";
   }
 
   box.addEventListener("click", function (e) {

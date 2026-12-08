@@ -1,7 +1,42 @@
 :root {
+  --tan-top: #e6c8b0;
+  --tan-mid: #d8b090;
+  --tan-bottom: #c89974;
+  --cocoa-card: #7c472a;
+  --cocoa-deep: #5c321b;
+  --espresso-ink: #5a311b;
+  --cream-text: #f5e8dc;
+  --pill-cream: #ead5c2;
+  --text-dark: #24150b;
+  --text-muted: #5b4839;
+  --text-light: #ffffff;
+  --text-soft-tan: #e5cfb4;
+  --accent-caramel: #b97732;
+  --accent-caramel-hover: #9c6124;
+  --bg-espresso: #362113;
+  --bg-espresso-rich: #56341d;
+  --bg-color: #fdfbf7;
+  --text-color: #2c221e;
+  --header-bg: #362113;
+  --header-text: #ffffff;
+  --card-bg: #fff8f0;
+  --accent-color: #b97732;
+  --accent-hover: #9c6124;
+  --border-color: #e3d7cd;
+  --input-bg: #fffdf9;
+  --footer-bg: #362113;
+  --footer-text: #f5e8dc;
+  --card: #fff8f0;
+  --card-soft: #fdebd7;
+  --text: #2c221e;
+  --muted: #5b4839;
+  --accent: #9c4e1c;
+  --accent-dark: #6e330e;
+  --border: rgba(110, 51, 14, 0.2);
+  --shadow: 0 8px 24px rgba(54, 33, 19, 0.12);
   --site-page-bg: #fdfbf7;
   --site-text: #2c221e;
-  --site-card: #ffffff;
+  --site-card: #fff8f0;
   --site-border: #e3d7cd;
   --site-header: #362113;
   --site-input: #ffffff;
@@ -25,6 +60,9 @@
   --card-soft: #2b1d14;
   --accent-dark: #d29a67;
   --border: rgba(255, 255, 255, 0.14);
+  --accent: #d49a5b;
+  --bg-gradient: linear-gradient(135deg, #26160e 0%, #1b0f09 100%);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
   --bg-color: #17120f;
   --header-bg: #120b07;
   --header-text: #f3e8dc;
@@ -62,8 +100,9 @@ img {
 }
 
 body[data-theme="dark"] {
+  --bg-gradient: linear-gradient(135deg, #26160e 0%, #1b0f09 100%);
   color: var(--site-text);
-  background-color: var(--site-page-bg);
+  background: var(--bg-gradient);
 }
 
 input,
@@ -109,10 +148,158 @@ body[data-theme="dark"] .search-results li.active {
   background-color: #49372b;
 }
 
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--tan-top) 0%, var(--tan-mid) 55%, var(--tan-bottom) 100%);
+  color: var(--text-color);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+header {
+  background: var(--bg-espresso);
+}
+
+.header {
+  width: 100%;
+  max-width: 1180px;
+  min-height: 76px;
+  padding: 0.75rem 1.25rem;
+  flex-wrap: nowrap;
+  gap: 0.9rem;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 2px solid var(--accent-caramel);
+}
+
+nav ul#menuList {
+  gap: clamp(0.65rem, 1.15vw, 1rem);
+}
+
+nav ul#menuList a {
+  white-space: nowrap;
+  font-size: 0.86rem;
+}
+
+#menu-btn,
+#dark-btn {
+  flex: 0 0 auto;
+  font: inherit;
+}
+
+#menu-btn {
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+}
+
+#dark-btn {
+  width: 38px;
+  height: 38px;
+}
+
+.cart {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.85rem;
+}
+
+.search-pill {
+  flex: 0 1 210px;
+  min-width: 120px;
+}
+
+main {
+  width: calc(100% - 2rem);
+  max-width: 1180px;
+  min-height: 0;
+  margin: 1.5rem auto;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  flex: 1 0 auto;
+  color: var(--text-color);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+main > h1,
+h1 {
+  color: var(--espresso-ink);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+h2,
+h3 {
+  color: var(--espresso-ink);
+}
+
+input,
+select,
+textarea {
+  border-color: var(--border-color);
+  border-radius: 10px;
+}
+
+.btn,
+button.btn {
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent-color);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover,
+button.btn:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 6px 16px rgba(54, 33, 19, 0.2);
+}
+
+.btn:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+body > footer {
+  margin-top: auto;
+  padding: 1.4rem 1.5rem;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 2px solid var(--accent-caramel);
+  text-align: center;
+  font-size: 0.86rem;
+}
+
+body[data-theme="dark"] main {
+  background: var(--card);
+  border-color: var(--border);
+}
+
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3 {
+  color: var(--espresso-ink);
+}
+
 .hero-center img {
   width: min(90%, 270px);
   height: auto;
   aspect-ratio: 27 / 33;
+}
+
+aside#cart {
+  scroll-margin-top: 6rem;
 }
 
 body.nav-open {
@@ -138,6 +325,7 @@ nav ul#menuList {
 
 @media (max-width: 900px) {
   .header {
+    min-height: 68px;
     gap: 0.65rem;
     padding: 0.65rem 1rem;
   }
@@ -232,6 +420,7 @@ nav ul#menuList {
 
 @media (max-width: 600px) {
   .header {
+    min-height: 64px;
     padding: 0.55rem 0.65rem;
     gap: 0.45rem;
   }
@@ -257,14 +446,36 @@ nav ul#menuList {
     grid-column: 1;
   }
 
-  main {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
   .list,
   #bestSellers,
   .members {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    gap: 0.4rem;
+  }
+
+  .search-pill {
+    gap: 0.3rem;
+    padding: 0.35rem 0.55rem;
+  }
+
+  .search-pill input[type="search"] {
+    font-size: 0.82rem;
+  }
+
+  .cart {
+    gap: 0.2rem;
+    padding: 0.4rem 0.55rem;
+  }
+
+  main {
+    width: calc(100% - 1rem);
+    margin: 0.75rem auto;
+    padding: 1rem;
+    border-radius: 18px;
   }
 }

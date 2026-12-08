@@ -26,7 +26,7 @@
             <li><a href="contact.html">Contact Us</a></li>
          </ul>
         </nav>
-        <a class="cart" href="shop.html">🛒 <span id="cart-count">0</span></a> 
+        <a class="cart" href="#cart">🛒 <span id="cart-count">0</span></a>
         <button id="dark-btn">🌙</button>
     </div>
 </header>
@@ -62,15 +62,22 @@ id="cart"><h2>Your Cart</h2><ul
 id="cart-items"></ul><p>Total: <strong
 id="cart-total">₱0.00</strong>
 </p><a class="btn"
-href="order.html">Go to checkout</a></aside>
+href="checkout.html">Go to checkout</a></aside>
 </div>
 
-<dialog id="cart"><button
-    id="addtocart"
-    class="btn">Add to cart</button><button
-    id="close"
-    class="btnClose">Close</button></div>
+<dialog id="product-dialog" aria-labelledby="product-dialog-title">
+  <button id="close-product-dialog" class="product-dialog-close" type="button" aria-label="Close product details">×</button>
+  <img id="product-dialog-image" class="product-dialog-image" alt="">
+  <div class="product-dialog-content">
+    <p id="product-dialog-category" class="product-dialog-category"></p>
+    <h2 id="product-dialog-title"></h2>
+    <p id="product-dialog-description"></p>
+    <p id="product-dialog-price" class="product-dialog-price"></p>
+    <p id="product-dialog-status" class="product-dialog-status" role="status" aria-live="polite"></p>
+    <button id="add-product-to-cart" class="add-to-cart-btn" type="button">Add to cart</button>
+  </div>
 </dialog>
+
 </main>
 
 <footer>
