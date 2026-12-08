@@ -86,7 +86,7 @@
       return;
     }
     store.set("sc_cart", []);
-    location.href = "receipt.html";
+    location.href = "orders.html";
   });
 
   byId("size")?.addEventListener("change", renderSummary);
@@ -96,16 +96,16 @@
 })();
 
 (function () {
-  var link = document.querySelector('#summary ~ p a, a[href="order.html"]');
+  var link = document.querySelector('#summary ~ p a, a[href="checkout.html"]');
   // pick the link whose text says "Edit cart"
   document.querySelectorAll("a").forEach(function (a) {
     if (/edit cart/i.test(a.textContent)) link = a;
   });
   if (!link) return;
 
-  link.setAttribute("href", "products.html#cart");
+  link.setAttribute("href", "shop.html#cart");
   link.addEventListener("click", function (e) {
     e.preventDefault();
-    window.location.href = "products.html#cart";
+    window.location.href = "shop.html#cart";
   });
 })();

@@ -50,10 +50,30 @@ byId("dark-btn")?.addEventListener("click", () => {
   store.set("sc_dark", dark);
 });
 
-/* Navigation menu: adds the class "open" to #menuList */
-byId("menu-btn")?.addEventListener("click", () => {
-  const open = byId("menuList")?.classList.toggle("open");
-  byId("menu-btn").setAttribute("aria-expanded", String(Boolean(open)));
+/* Mobile navigation sidebar */
+const menuButton = byId("menu-btn");
+const navigation = menuButton?.parentElement.querySelector("nav");
+const closeMenuButton = navigation?.querySelector(".sidebar-close");
+
+function setNavigationOpen(open) {
+  if (!navigation || !menuButton) return;
+  navigation.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  document.body.classList.toggle("nav-open", open);
+}
+
+menuButton?.addEventListener("click", () => {
+  setNavigationOpen(!navigation?.classList.contains("open"));
+});
+
+closeMenuButton?.addEventListener("click", () => setNavigationOpen(false));
+navigation?.addEventListener("click", event => {
+  if (event.target === navigation || event.target.closest("a")) {
+    setNavigationOpen(false);
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") setNavigationOpen(false);
 });
 
 updateCartCount();
@@ -116,7 +136,7 @@ window.addEventListener("storage", updateCartCount);
   ];
 
   function go(q) {
-    window.location.href = "products.html?q=" + encodeURIComponent(q.trim());
+    window.location.href = "shop.html?q=" + encodeURIComponent(q.trim()) + "#product-list";
   }
 
   // ---- Shop page: fill the search box from ?q= ----
@@ -255,7 +275,7 @@ function applyTheme(dark) {
 
   function open(item) {
     var name = item.textContent.trim();
-    window.location.href = "products.html?q=" + encodeURIComponent(name);
+    window.location.href = "shop.html?q=" + encodeURIComponent(name) + "#product-list";
   }
 
   box.addEventListener("click", function (e) {

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Salvador's Cafe - Order</title>
     <link rel="stylesheet" href="CSS/Checkout_.css">
+    <link rel="stylesheet" href="CSS/Responsive_.css">
 </head>
 <body data-page="about.html">
     <a class="skip" href="#main">Skip to Content</a>
@@ -13,8 +14,9 @@
 <a class="brand" href="home.html">
 <img src="Img/LOGO.jpg" alt="Salvador's Cafe" width="40" height="40">
 </a>     
-        <button id="menu-btn">☰ Menu</button>
+        <button id="menu-btn" aria-controls="menuList" aria-expanded="false">☰ Menu</button>
         <nav>
+         <button class="sidebar-close" type="button" aria-label="Close navigation">×</button>
          <ul id="menuList">
             <li><a href="home.html">Home</a></li>
             <li><a href="shop.html">Shop</a></li>
@@ -24,7 +26,7 @@
             <li><a href="contact.html">Contact Us</a></li>
          </ul>
         </nav>
-        <a class="cart" href="shop.html">🛒 <span
+        <a class="cart" href="shop.html#cart">🛒 <span
             id="cart-count">0</span></a> 
         <button id="dark-btn">🌙</button>
     </div>
@@ -37,7 +39,7 @@
   <section><h2>Order summary</h2><ul
     id="summary"></ul><p>Total: <strong
         id="sum-total">₱0.00</strong>
-</p><p><a href="order.html">← Edit cart</a></p></section>
+</p><p><a href="shop.html#cart">← Edit cart</a></p></section>
 
 <section>
 <h2>Your details</h2>
