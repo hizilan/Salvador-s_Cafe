@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="CSS/Information_.css">
+    <link rel="stylesheet" href="CSS/Responsive_.css">
 </head>
 <body data-page="about.html">
     <a class="skip" href="#main">Skip to Content</a>
@@ -14,8 +15,9 @@
 <img src="Img/LOGO.jpg" alt="Salvador's Cafe" width="40" height="40">
 </a>
         
-        <button id="menu-btn">☰ Menu</button>
+        <button id="menu-btn" aria-controls="menuList" aria-expanded="false">☰ Menu</button>
         <nav>
+         <button class="sidebar-close" type="button" aria-label="Close navigation">×</button>
          <ul id="menuList">
             <li><a href="home.html">Home</a></li>
             <li><a href="shop.html">Shop</a></li>
